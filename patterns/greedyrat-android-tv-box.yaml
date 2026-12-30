@@ -1,0 +1,48 @@
+id: greedyrat-android-tv-box
+name: GreedyRat
+family: GreedyRat / Android Box botnet (daemon12138)
+version: 1
+created: '2026-12-01'
+updated: '2026-12-30'
+author: Stefan Arnautu / DataAudit.net
+source:
+  name: Qianxin XLab
+  url: https://blog.xlab.qianxin.com/greedyrat-turns-android-tv-boxes-into-a-money-printing-cloud-phone-farm-proxyjacking-empire/
+  published: '2026-11-30'
+description: >-
+  GreedyRat is a Go botnet found on low-cost Android TV boxes. A separate
+  downloader fetches a signed configuration and installs the main client, which
+  logs in to an MQTT broker with credentials embedded in the binary and waits for
+  cleartext commands. Operators use it to load bandwidth-sharing SDKs, run
+  cloud-phone containers, relay proxy traffic and launch DDoS attacks. The broker
+  used by the analysed client is a fixed IP address on port 1884, and that is the
+  channel this pattern targets. The report also lists brokers on port 1883, two of
+  them behind domain names. That port is left out on purpose because it is the
+  standard MQTT port and would also match legitimate IoT cloud services. The
+  systemServerN process names in the report belong to the SDK services, not to
+  the command channel, so they are not used here either.
+severity: high
+behavior:
+  connection_direction:
+    value: outbound
+    confidence_weight: 0.3
+    verified: clear
+  dns_lookup_before:
+    value: false
+    confidence_weight: 0.3
+    verified: assumed
+  auth_present:
+    value: true
+    confidence_weight: 0.1
+    verified: clear
+  transport_encryption:
+    value: false
+    confidence_weight: 0.4
+    verified: clear
+  c2_port_hint:
+    value: [1884]
+    confidence_weight: 0.7
+    verified: clear
+scoring:
+  method: weighted_sum
+  threshold_alert: 0.7
